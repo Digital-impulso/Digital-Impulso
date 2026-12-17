@@ -100,10 +100,6 @@
   .cv-actions a { text-align: center; }
 }
 
-/* ---- Imagen del hero a ancho completo ---- */
-.cv-hero > .cv-shot { width: 100vw; margin-left: calc(50% - 50vw); }
-.cv-hero > .cv-shot img { border-radius: 0; }
-.cv-hero > .cv-shot figcaption { max-width: var(--cv-w); margin: 12px auto 0; padding: 0 var(--pad-x); }
 
 /* ---- Celular: imagen más alta y panel desplazable ---- */
 @media (max-width: 900px) {
