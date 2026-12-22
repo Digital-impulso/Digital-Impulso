@@ -514,8 +514,8 @@ nav#navbar.scrolled { background: rgba(20,22,27,0.82); border-bottom-color: rgba
   z-index: 1;
   background: linear-gradient(to top, rgba(8,9,12,0.95) 0%, rgba(8,9,12,0.8) 32%, rgba(8,9,12,0.35) 60%, rgba(8,9,12,0) 100%);
 }
-/* 08 (In-Company): mismo formato, con un tinte de acento en vez de negro puro */
-.svc-panel-item--accent .svc-panel-overlay { background: linear-gradient(to top, rgba(6,18,16,0.95) 0%, rgba(6,18,16,0.8) 32%, rgba(6,18,16,0.35) 60%, rgba(6,18,16,0) 100%); }
+/* Capturas verticales (portal de pedidos): se ve la parte de arriba de la pantalla */
+.svc-panel-media--top img { object-position: top; }
 
 .svc-panel-body { position: relative; z-index: 2; padding: 36px 40px; max-width: 560px; }
 .svc-panel-body .svc-card-num { display: block; margin-bottom: 10px; }
