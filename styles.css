@@ -1183,6 +1183,7 @@ footer {
 /* Tira de capturas debajo de cada tótem: se ve la pantalla entera (vertical u horizontal) */
 .tp-captures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .tp-captures:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: center; }
+.tp-captures:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Mezcla vertical + horizontales: la vertical ocupa el alto de las dos horizontales apiladas */
 .tp-captures--mixed { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .tp-capture--tall { grid-row: span 2; }
@@ -1298,7 +1299,7 @@ footer {
 
 @media (max-width: 768px) {
   .totem-feature--flip { grid-template-columns: 1fr; }
-  .tp-captures, .tp-captures--mixed, .tp-captures:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tp-captures, .tp-captures--mixed, .tp-captures:has(> :nth-child(2):last-child), .tp-captures:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; gap: 12px; }
   .tp-capture--tall { grid-row: auto; grid-column: 1 / -1; }
   .tp-capture--tall .tp-capture-img { aspect-ratio: 4 / 5; }
   .tp-capture--wide { grid-column: 1 / -1; }
