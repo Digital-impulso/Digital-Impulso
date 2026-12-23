@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Bots y agentes de WhatsApp con IA: SELQUET y más | Digital Impulso</title>
-  <meta name="description" content="Cómo construimos el bot de WhatsApp de SELQUET: motor conversacional propio sobre Claude, reservas, eventos, pedidos con pago real y reporte diario automático. Arquitectura completa.">
+  <meta name="description" content="Cómo desarrollamos el agente de WhatsApp de SELQUET: motor conversacional propio sobre Claude, reservas, eventos, pedidos con pago online y reporte diario automático. Arquitectura completa.">
   <link rel="canonical" href="https://digitalimpulso.com/casos/selquet-bot">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +53,8 @@
           <span class="case-tag-chip">Gastronomía</span>
           <span class="case-tag-chip">Bots y agentes de WhatsApp con IA</span>
         </div>
-        <h1>Bot de WhatsApp con IA: reservas, pedidos y cobros, las 24 horas</h1>
-        <p class="case-hero-lead">SELQUET necesitaba atender reservas, pedidos y eventos por WhatsApp a toda hora sin perder la calidez de un restaurante real. Construimos un sistema propio de punta a punta, en producción las 24 horas: no un menú de botones, sino un motor conversacional que entiende, recuerda y actúa.</p>
+        <h1>SELQUET: agente de WhatsApp con IA para reservas, eventos y pedidos con pago online</h1>
+        <p class="case-hero-lead">SELQUET necesitaba atender reservas, pedidos y consultas por eventos a través de WhatsApp en cualquier horario, manteniendo el trato cordial de un restaurante. Desarrollamos un sistema propio, en producción las 24 horas, basado en un motor conversacional que interpreta lenguaje natural, conserva el contexto de cada conversación y ejecuta las acciones correspondientes, en lugar de un menú de botones.</p>
       </div>
       <div class="case-hero-media proy-rotate">
         <img class="is-active" src="/assets/images/cases/selquet-pedir-1.png" alt="Portal de pedidos de SELQUET: categorías del menú">
@@ -66,23 +66,23 @@
     <div class="case-body">
       <section class="case-block">
         <h2>El desafío</h2>
-        <p>Un restaurante no puede tener a alguien contestando WhatsApp las 24 horas, pero tampoco puede permitirse un bot rígido de "escribí 1 para reservar" — eso aleja más de lo que resuelve. SELQUET necesitaba que las reservas, los pedidos para llevar y las consultas por eventos corporativos se atendieran al instante, en cualquier horario, con una conversación natural que además quedara registrada de forma confiable: sin reservas duplicadas, sin pedidos perdidos y sin que el bot "inventara" disponibilidad o precios que no eran reales.</p>
+        <p>Un restaurante no puede tener a una persona respondiendo WhatsApp las 24 horas, y un bot rígido del tipo "escribí 1 para reservar" resulta poco práctico para el cliente. SELQUET necesitaba que las reservas, los pedidos para llevar y las consultas por eventos corporativos se atendieran de inmediato y en cualquier horario, con una conversación natural y un registro confiable: sin reservas duplicadas, sin pedidos perdidos y sin que el bot informara disponibilidad o precios incorrectos.</p>
       </section>
 
       <section class="case-block">
         <h2>Cómo lo resolvimos</h2>
-        <p>No adaptamos un builder de chatbots: construimos el sistema completo a medida, en cuatro piezas que trabajan juntas.</p>
+        <p>En lugar de adaptar una herramienta genérica de chatbots, desarrollamos el sistema completo a medida, en cuatro componentes integrados.</p>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Motor conversacional propio</h3><p>Un loop agéntico sobre Claude que entiende lenguaje natural y decide cuándo consultar disponibilidad, reservar o derivar a una persona — no un árbol de decisiones con botones.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Memoria que no se pierde</h3><p>Un formulario de evento corporativo puede llevar diez idas y vueltas. El bot no vuelve a preguntar un dato ya dado, aunque la charla se corte y retome horas después.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Pedidos con pago real</h3><p>Portal de pedidos para llevar con cobro por Mercado Pago, comanda automática y carta en PDF con los precios siempre actualizados.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>El local, siempre al tanto</h3><p>Reporte diario automático con lo que pasó, y un panel donde el equipo carga el menú, atiende reservas y ve notificaciones en vivo.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Motor conversacional propio</h3><p>Un loop agéntico sobre Claude interpreta lenguaje natural y determina cuándo consultar disponibilidad, registrar una reserva o derivar la conversación a una persona, en lugar de seguir un árbol de decisiones con botones.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Contexto persistente</h3><p>Un formulario de evento corporativo puede requerir varios intercambios. El sistema no vuelve a pedir un dato ya informado, aunque la conversación se interrumpa y se retome horas después.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Pedidos con pago online</h3><p>Portal de pedidos para llevar con cobro por Mercado Pago, comanda automática y carta en PDF con precios siempre actualizados.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Reportes y panel de gestión</h3><p>Reporte diario automático con la actividad del día y un panel donde el equipo carga el menú, gestiona reservas y recibe notificaciones en tiempo real.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
         <h2>Arquitectura técnica</h2>
-        <p>Python (Flask) + SQLAlchemy sobre SQLite, con Claude (Anthropic) como motor conversacional integrado a WhatsApp Business vía Twilio. Corre sobre un droplet propio con Gunicorn, Supervisor y Nginx.</p>
+        <p>Desarrollado en Python (Flask) con SQLAlchemy sobre SQLite, con Claude (Anthropic) como motor conversacional integrado a WhatsApp Business mediante Twilio. Se ejecuta en un servidor propio con Gunicorn, Supervisor y Nginx.</p>
         <div class="case-tags" style="margin-top:20px">
           <span class="case-tag-chip">Python · Flask</span>
           <span class="case-tag-chip">SQLAlchemy · SQLite</span>
@@ -98,38 +98,38 @@
       <section class="case-block">
         <h2>Módulos del sistema</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Motor de chat con Claude</h3><p>Loop de function-calling con 7 herramientas (reservar, pedir, guardar dato de evento, registrar opinión, entre otras). Las consultas de información —horarios, menú, precios— no pasan por herramientas: se inyectan directo en el contexto del modelo, siempre leídas en vivo desde la base, nunca hardcodeadas.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Reservas de mesa</h3><p>Motor de disponibilidad propio por franja horaria y capacidad configurada. Los grupos que superan la capacidad de una mesa se derivan automáticamente al flujo de eventos.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Eventos corporativos, privados y sociales</h3><p>Formulario conversacional con estado persistente: cada dato capturado se guarda aparte de la charla, así el bot nunca vuelve a preguntar algo que el cliente ya dijo.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Pedidos para llevar + portal /pedir</h3><p>Reconocimiento de productos por nombre (tolera errores de tipeo), pedido mínimo y anticipación de retiro configurables, portal web propio con pago por Mercado Pago o "al retirar".</p></div></li>
-          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Carta y comanda en PDF</h3><p>El sistema toma el PDF de diseño real de la carta y reemplaza solo los números de precio que reconoce con confianza contra el menú vivo — nunca toca el diseño ni imprime un precio si no está seguro. La comanda se genera igual, con la marca del local, y se manda por WhatsApp al aprobar el pedido.</p></div></li>
-          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Reporte diario automático</h3><p>Todos los días, un resumen de pedidos, reservas, solicitudes de eventos y opiniones llega solo a los responsables del local, por WhatsApp y por mail.</p></div></li>
-          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Seguimiento post-pedido</h3><p>Tres horas después de un pedido, el bot pregunta proactivamente cómo le fue al cliente — y sabe tratar esa respuesta como una opinión, no como un saludo de alguien nuevo.</p></div></li>
-          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Panel de administración</h3><p>Configuración del local, carga de menú desde Excel, gestión de reservas y takeaway, y notificaciones en vivo, con acceso diferenciado por rol.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Motor de chat con Claude</h3><p>Loop de function-calling con 7 herramientas (reservar, pedir, guardar un dato de evento y registrar una opinión, entre otras). Las consultas de información, como horarios, menú y precios, no pasan por herramientas: se incorporan directamente al contexto del modelo y se leen siempre en tiempo real desde la base de datos, sin valores fijos en el código.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Reservas de mesa</h3><p>Motor de disponibilidad propio por franja horaria y capacidad configurada. Los grupos que superan la capacidad de una mesa se derivan automáticamente al circuito de eventos.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Eventos corporativos, privados y sociales</h3><p>Formulario conversacional con estado persistente: cada dato se guarda por separado de la conversación, de modo que el sistema no vuelve a pedir información que el cliente ya brindó.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Pedidos para llevar y portal /pedir</h3><p>Reconocimiento de productos por nombre (tolera errores de tipeo), pedido mínimo y anticipación de retiro configurables, y portal web propio con pago por Mercado Pago o al retirar.</p></div></li>
+          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Carta y comanda en PDF</h3><p>El sistema toma el PDF de diseño original de la carta y reemplaza únicamente los precios que puede identificar con certeza contra el menú vigente, sin modificar el diseño ni imprimir un precio dudoso. La comanda se genera de la misma forma, con la marca del local, y se envía por WhatsApp al aprobarse el pedido.</p></div></li>
+          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Reporte diario automático</h3><p>Todos los días, los responsables del local reciben por WhatsApp y por correo un resumen de pedidos, reservas, solicitudes de eventos y opiniones.</p></div></li>
+          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Seguimiento posterior al pedido</h3><p>Tres horas después de cada pedido, el sistema consulta al cliente por su experiencia e interpreta la respuesta como una opinión sobre ese pedido, no como una conversación nueva.</p></div></li>
+          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Panel de administración</h3><p>Configuración del local, carga del menú desde Excel, gestión de reservas y pedidos para llevar, y notificaciones en tiempo real, con acceso diferenciado por rol.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
-        <h2>Decisiones de ingeniería que marcan la diferencia</h2>
+        <h2>Decisiones técnicas</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Una red de seguridad contra el propio modelo</h3><p>Si el bot le dice al cliente "listo, registrado" pero por algún motivo no ejecutó la acción, el sistema lo detecta y la registra igual — el cliente nunca recibe una confirmación falsa.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Anti-duplicados en dos capas</h3><p>Cubre tanto los reintentos que WhatsApp hace a nivel mensaje como el caso de que el modelo intente registrar la misma reserva o evento dos veces.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Nunca improvisa</h3><p>El bot no tiene el menú ni los horarios "memorizados": los lee en tiempo real desde lo que el panel tiene cargado en ese momento.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Un solo proceso, a propósito</h3><p>El servidor corre con un único worker, deliberadamente: así el reporte diario automático nunca se dispara duplicado.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Control sobre las acciones del modelo</h3><p>Si el agente confirma una operación al cliente pero no llegó a ejecutarla, el sistema lo detecta y la registra, de modo que el cliente nunca recibe una confirmación sin respaldo.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Control de duplicados en dos niveles</h3><p>Cubre tanto los reintentos de envío de mensajes que realiza WhatsApp como los casos en que el modelo intenta registrar dos veces la misma reserva o evento.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Información siempre actualizada</h3><p>El menú y los horarios no forman parte de las instrucciones fijas del agente: se leen en tiempo real a partir de la información cargada en el panel.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Ejecución en un único proceso</h3><p>El servidor funciona deliberadamente con un único worker, lo que evita que el reporte diario automático se envíe duplicado.</p></div></div>
         </div>
       </section>
 
       <section class="case-block">
         <h2>Bots de WhatsApp para otros negocios</h2>
-        <p>Además del motor con IA de SELQUET, implementamos bots de WhatsApp a medida de cada rubro —con menú, preguntas frecuentes y derivación a una persona cuando hace falta— integrados a la gestión del negocio.</p>
+        <p>Además del agente con IA de SELQUET, implementamos bots de WhatsApp a medida para distintos rubros, con menú, preguntas frecuentes y derivación a una persona cuando es necesario, integrados a la gestión de cada negocio.</p>
         <div class="subcases">
-        <div class="subcase"><span class="subcase-tag">Bicicletería</span><h3>Once a Fondo</h3><p>Automatización de preguntas frecuentes sobre productos, horarios y reparaciones, gestión post-venta y generación de tickets de servicio.</p><span class="subcase-result">↗ +20% en ventas</span></div>
-        <div class="subcase"><span class="subcase-tag">Confitería</span><h3>Las Violetas</h3><p>Gestión de reservas, promoción de eventos y consultas de menú, conservando su imagen de elegancia y calidad.</p><span class="subcase-result">↗ +35% en reservas</span></div>
+        <div class="subcase"><span class="subcase-tag">Bicicletería</span><h3>Once a Fondo</h3><p>Automatización de preguntas frecuentes sobre productos, horarios y reparaciones, gestión postventa y generación de tickets de servicio.</p><span class="subcase-result">↗ +20% en ventas</span></div>
+        <div class="subcase"><span class="subcase-tag">Confitería</span><h3>Las Violetas</h3><p>Gestión de reservas, difusión de eventos y consultas sobre el menú, en línea con la imagen de elegancia y calidad de la confitería.</p><span class="subcase-result">↗ +35% en reservas</span></div>
         </div>
       </section>
 
       <section class="case-block">
-        <h2>En palabras de los clientes</h2>
+        <h2>Testimonios</h2>
         <blockquote class="case-quote"><p>“El bot de WhatsApp nos permitió atender mejor a nuestros clientes, agilizando el proceso de compra y garantizando una experiencia mucho más personalizada.”</p><cite>Equipo de Once a Fondo</cite></blockquote>
       <blockquote class="case-quote"><p>“Con el bot, nuestras reservas se gestionan automáticamente, lo que nos ha permitido ofrecer una experiencia más ágil y profesional.”</p><cite>Equipo de Confitería Las Violetas</cite></blockquote>
       </section>
@@ -137,18 +137,18 @@
       <section class="case-block">
         <h2>Resultados</h2>
         <div class="result-grid">
-          <div class="result-item"><span class="result-num">+25%</span><span class="result-label">Pedidos take-away</span></div>
+          <div class="result-item"><span class="result-num">+25%</span><span class="result-label">Pedidos para llevar</span></div>
           <div class="result-item"><span class="result-num">−40%</span><span class="result-label">Errores de pedido</span></div>
           <div class="result-item"><span class="result-num">~390</span><span class="result-label">Platos en el menú, siempre actualizados</span></div>
-          <div class="result-item"><span class="result-num">24/7</span><span class="result-label">Atención sin depender de una persona</span></div>
+          <div class="result-item"><span class="result-num">24/7</span><span class="result-label">Atención continua sin depender de una persona</span></div>
         </div>
       </section>
     </div>
   </main>
 
   <section class="case-cta">
-    <h2>¿Querés un resultado así en tu negocio?</h2>
-    <p>Coordinemos una demo de 30 minutos, sin compromiso.</p>
+    <h2>¿Querés implementar una solución similar en tu empresa?</h2>
+    <p>Agendá una demo de 30 minutos, sin compromiso.</p>
     <a href="/agendar" class="hero-btn-main">Agendar demo →</a>
   </section>
 

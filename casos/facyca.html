@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Facyca: gestión de producción en planta | Digital Impulso</title>
-  <meta name="description" content="Cómo construimos para Facyca un sistema de producción que toma los pedidos vendidos, arma las órdenes de trabajo y las reparte entre los sectores de la planta, funcionando sin depender de internet.">
+  <meta name="description" content="Cómo desarrollamos para Facyca un sistema de producción que importa los pedidos vendidos, genera las órdenes de trabajo y las distribuye entre los sectores de la planta, sin depender de internet.">
   <link rel="canonical" href="https://digitalimpulso.com/casos/facyca">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +53,8 @@
           <span class="case-tag-chip">Fábrica · Camas, sofás y tapizados</span>
           <span class="case-tag-chip">Gestión de producción · Sistema a medida</span>
         </div>
-        <h1>Facyca: del pedido vendido a la orden de trabajo en cada sector de la planta</h1>
-        <p class="case-hero-lead">Facyca fabrica camas, sofás y tapizados a pedido. Las ventas se registraban en Monday.com y la producción se coordinaba a mano entre sectores. Construimos el sistema de gestión de producción que toma esos pedidos vendidos y los lleva, sector por sector, hasta que salen terminados.</p>
+        <h1>Facyca: sistema de gestión de producción en planta</h1>
+        <p class="case-hero-lead">Facyca fabrica camas, sofás y tapizados a pedido. Las ventas se registraban en Monday.com y la producción se coordinaba manualmente entre sectores. Desarrollamos un sistema de gestión de producción que importa los pedidos vendidos y les da seguimiento, sector por sector, hasta que el producto queda terminado.</p>
       </div>
       <div class="case-hero-media proy-rotate">
         <img class="is-active" src="/assets/images/cases/proy-facyca.jpg" alt="Facyca: bandeja de pedidos vendidos importados de Monday.com"><img src="/assets/images/cases/facyca-ots.jpg" alt="Facyca: órdenes de trabajo vigentes" loading="lazy"><img src="/assets/images/cases/facyca-detalle.jpg" alt="Facyca: detalle de una orden de trabajo con los datos de cada sector" loading="lazy"><img src="/assets/images/cases/facyca-avance.jpg" alt="Facyca: avance de producción por sector en vivo" loading="lazy">
@@ -64,22 +64,22 @@
     <div class="case-body">
       <section class="case-block">
         <h2>El desafío</h2>
-        <p>En una fábrica a pedido, cada venta es distinta: modelo, tela, medidas, terminaciones. Si el pedido pasa de ventas a la planta en una planilla o de palabra, cada sector trabaja con información incompleta, nadie sabe en qué punto está cada orden y los errores aparecen recién al final. Además, la planta no puede frenarse porque se corte internet.</p>
+        <p>En una fábrica que produce a pedido, cada venta es distinta: modelo, tela, medidas y terminaciones. Cuando el pedido pasa de ventas a la planta en una planilla o de palabra, cada sector trabaja con información incompleta, no hay visibilidad sobre el estado de cada orden y los errores se detectan recién al final. Además, la producción no puede detenerse por un corte de internet.</p>
       </section>
 
       <section class="case-block">
         <h2>Cómo lo resolvimos</h2>
-        <p>Una capa operativa sobre el modelo real de orden de trabajo de la fábrica: cada pedido vendido se convierte en una orden que recorre los sectores de la planta.</p>
+        <p>Desarrollamos una capa operativa basada en el modelo de orden de trabajo que ya usaba la fábrica: cada pedido vendido se convierte en una orden que recorre los sectores de la planta.</p>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Bandeja de pedidos vendidos</h3><p>El sistema trae los pedidos vendidos desde Monday.com. El administrador revisa cada uno, corrige lo que haga falta y con un clic lo envía a producción: se crea la orden de trabajo con su número y sus pasos por sector.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Una terminal por sector</h3><p>Cada sector de la planta tiene su pantalla y ve solo las órdenes que le tocan, con solo los campos que necesita para su trabajo. Cuando termina, la marca como completada y el operario puede cargar tareas no planificadas.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Tablero de avance</h3><p>Una pantalla muestra en vivo en qué sector está cada orden, para que el jefe de planta vea cuellos de botella sin recorrer la fábrica.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Bandeja de pedidos vendidos</h3><p>El sistema importa los pedidos vendidos desde Monday.com. El administrador revisa cada uno, corrige lo necesario y lo envía a producción con un clic. En ese momento se crea la orden de trabajo con su número y sus pasos por sector.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Una terminal por sector</h3><p>Cada sector de la planta tiene su propia pantalla, donde ve solo las órdenes que le corresponden y los campos que necesita para su trabajo. Al terminar, el operario marca la orden como completada y puede registrar tareas no planificadas.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Tablero de avance</h3><p>Una pantalla muestra en tiempo real en qué sector está cada orden, para que el jefe de planta identifique cuellos de botella sin recorrer la fábrica.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
         <h2>Arquitectura técnica</h2>
-        <p>La PC del administrador es el servidor y la base de datos: la única fuente de verdad de lo que pasa en la planta. Las terminales de los sectores y el tablero de avance no tienen base propia; son navegadores en modo kiosco que se conectan por la red local y ven la misma información en vivo. El sistema solo sale a internet para traer los pedidos de Monday.com y sincronizar con la nube.</p>
+        <p>La PC del administrador funciona como servidor y base de datos, y es la única fuente de información sobre lo que ocurre en la planta. Las terminales de los sectores y el tablero de avance no tienen base propia: son navegadores en modo kiosco que se conectan por la red local y muestran la misma información en tiempo real. El sistema solo se conecta a internet para importar los pedidos de Monday.com y sincronizar con la nube.</p>
         <div class="case-tags" style="margin-top:20px">
           <span class="case-tag-chip">Bun · SQLite local</span>
           <span class="case-tag-chip">Red local (LAN) en planta</span>
@@ -93,37 +93,37 @@
       <section class="case-block">
         <h2>Roles y acceso</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Administrador (jefe de planta)</h3><p>Carga, edita y elimina órdenes de trabajo, importa pedidos de Monday.com, ve el avance y gestiona los usuarios. Es el único que carga órdenes.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Operario (planta)</h3><p>Ve las órdenes de su sector y su turno, las marca como completadas y registra tareas no planificadas. Entra con un PIN.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Usuarios sin atajos</h3><p>Todas las contraseñas se guardan cifradas, cada usuario define la suya en su primer ingreso y el sistema nunca permite quedarse sin un administrador.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Administrador (jefe de planta)</h3><p>Carga, edita y elimina órdenes de trabajo, importa pedidos de Monday.com, consulta el avance y gestiona los usuarios. Es el único rol que puede cargar órdenes.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Operario (planta)</h3><p>Ve las órdenes de su sector y su turno, las marca como completadas y registra tareas no planificadas. Ingresa con un PIN.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Seguridad de usuarios</h3><p>Todas las contraseñas se almacenan cifradas, cada usuario define la suya en su primer ingreso y el sistema no permite quedarse sin un administrador.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
-        <h2>Decisiones de ingeniería que marcan la diferencia</h2>
+        <h2>Decisiones técnicas</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>La planta no depende de internet</h3><p>Todo el trabajo de piso corre sobre la red local. Si se corta internet, la producción sigue igual.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Cada sector ve solo lo suyo</h3><p>El mapeo de qué campo ve cada sector vive en un único archivo de configuración: ajustarlo no obliga a tocar el resto del sistema.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Cero configuración de red</h3><p>Las terminales encuentran solas al servidor en la red de la fábrica: no hay que cargar direcciones IP a mano en cada pantalla.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Una sola carga, un solo responsable</h3><p>Solo el administrador crea órdenes; los sectores solo avanzan. Así no hay versiones cruzadas del mismo pedido.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Funcionamiento sin internet</h3><p>Todo el trabajo de planta funciona sobre la red local. Si se corta internet, la producción continúa normalmente.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Información específica por sector</h3><p>La definición de qué campos ve cada sector está centralizada en un único archivo de configuración, por lo que puede ajustarse sin modificar el resto del sistema.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Conexión automática en la red local</h3><p>Las terminales detectan automáticamente el servidor en la red de la fábrica, sin necesidad de configurar direcciones IP en cada pantalla.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Carga centralizada de órdenes</h3><p>Solo el administrador crea órdenes y los sectores únicamente registran su avance. De esta forma no existen versiones distintas del mismo pedido.</p></div></div>
         </div>
       </section>
 
       <section class="case-block">
-        <h2>Lo que ganó Facyca</h2>
+        <h2>Resultados para Facyca</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Del pedido a la planta sin retipear</h3><p>Lo vendido entra directo a la bandeja y de ahí a producción.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Visibilidad en vivo</h3><p>El avance de cada orden, sector por sector, en una pantalla.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Sin carga duplicada de pedidos</h3><p>Los pedidos vendidos ingresan directamente a la bandeja y desde ahí pasan a producción.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Visibilidad en tiempo real</h3><p>El avance de cada orden, sector por sector, se consulta en una sola pantalla.</p></div></div>
           <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Menos errores en planta</h3><p>Cada sector trabaja con la información exacta que necesita.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Operación a prueba de cortes</h3><p>La fábrica sigue produciendo aunque falle internet.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Continuidad ante cortes de internet</h3><p>La fábrica sigue produciendo aunque falle la conexión a internet.</p></div></div>
         </div>
       </section>
     </div>
   </main>
 
   <section class="case-cta">
-    <h2>¿Querés un resultado así en tu negocio?</h2>
-    <p>Coordinemos una demo de 30 minutos, sin compromiso.</p>
+    <h2>¿Querés implementar una solución similar en tu empresa?</h2>
+    <p>Agendá una demo de 30 minutos, sin compromiso.</p>
     <a href="/agendar" class="hero-btn-main">Agendar demo →</a>
   </section>
 

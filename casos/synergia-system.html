@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Synergia System: gestión de producción e inventario | Digital Impulso</title>
-  <meta name="description" content="Cómo construimos Synergia System: control de insumos, fabricación, stock y recepción con doble validación, a medida para un fabricante de luminaria con uno o varios depósitos. Arquitectura completa.">
+  <meta name="description" content="Cómo desarrollamos Synergia System: control de insumos, fabricación, stock y recepción con doble validación, a medida para un fabricante de luminaria con uno o varios depósitos. Arquitectura completa.">
   <link rel="canonical" href="https://digitalimpulso.com/casos/synergia-system">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +53,8 @@
           <span class="case-tag-chip">Iluminación y manufactura</span>
           <span class="case-tag-chip">Sistema propio · Producción e inventario</span>
         </div>
-        <h1>Synergia System: de la materia prima al producto terminado, sin planillas sueltas</h1>
-        <p class="case-hero-lead">Un fabricante de luminaria (entre otros productos), operando desde uno o varios depósitos, necesitaba saber en todo momento qué insumo tiene, qué le falta para fabricar, y qué salió a cada cliente — sin depender de Excel cruzados a mano. Construimos Synergia System, un sistema de producción e inventario a medida.</p>
+        <h1>Synergia System: gestión de producción e inventario, de la materia prima al producto terminado</h1>
+        <p class="case-hero-lead">Un fabricante de luminaria y otros productos, que opera desde uno o varios depósitos, necesitaba conocer en todo momento qué insumos tiene, qué le falta para fabricar y qué se despachó a cada cliente, sin depender de planillas de Excel cruzadas a mano. Desarrollamos Synergia System, un sistema de producción e inventario a medida.</p>
       </div>
       <div class="case-hero-media proy-rotate">
         <img class="is-active" src="/assets/images/cases/synergia-dashboard.png" alt="Sistema Synergia: dashboard de stock e insumos (datos de ejemplo)">
@@ -67,23 +67,23 @@
     <div class="case-body">
       <section class="case-block">
         <h2>El desafío</h2>
-        <p>Fabricar luminaria —y otros productos, según el pedido— implica algo más que vender: hay que saber qué insumo hace falta para cada producto, cuánto stock queda de cada uno en cada depósito, quién lo va a fabricar y cuándo, y qué salió efectivamente a cada cliente — con trazabilidad, no con memoria. Cuando eso se lleva en planillas sueltas, los errores no tardan en aparecer: se empieza a fabricar algo sin el insumo disponible, se pierde el rastro de un lote, o nadie sabe con certeza cuánto stock hay realmente hasta que alguien va a contar a mano.</p>
+        <p>Fabricar luminaria y otros productos a pedido requiere saber qué insumos necesita cada producto, cuánto stock queda de cada uno en cada depósito, quién lo va a fabricar y cuándo, y qué se despachó efectivamente a cada cliente, con trazabilidad completa. Cuando esa información se lleva en planillas sueltas, aparecen errores: se inicia una fabricación sin el insumo disponible, se pierde el rastro de un lote o no se conoce con certeza el stock real hasta que alguien hace un recuento manual.</p>
       </section>
 
       <section class="case-block">
         <h2>Cómo lo resolvimos</h2>
-        <p>Construimos un ERP de producción e inventario a medida — no una plantilla genérica adaptada a fuerza, sino un sistema pensado desde el modelo de datos para el ciclo completo de fabricación.</p>
+        <p>Desarrollamos un ERP de producción e inventario a medida, diseñado desde el modelo de datos para cubrir el ciclo completo de fabricación, en lugar de adaptar una plantilla genérica.</p>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Recetas (BOM) conectadas al stock real</h3><p>Cada producto tiene su lista de insumos necesarios, y el sistema sabe en todo momento si hay suficiente stock para fabricarlo antes de que alguien lo descubra a mitad de la orden.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Trazabilidad de punta a punta</h3><p>Desde que un insumo entra por un proveedor hasta que el producto terminado sale a un cliente, todo queda registrado por lote, con quién lo movió y cuándo.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Doble validación en cada recepción</h3><p>Quien registra que llegó mercadería no es quien confirma que efectivamente está — dos personas, dos momentos, un solo dato confiable.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Tres roles, permisos granulares</h3><p>Administrador, Supervisor y Operador, con permisos configurables por función: cada empresa define quién ve costos, quién aprueba y quién solo opera.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Recetas (BOM) conectadas al stock real</h3><p>Cada producto tiene su lista de insumos, y el sistema verifica si hay stock suficiente para fabricarlo antes de iniciar la orden.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Trazabilidad completa</h3><p>Desde que un insumo ingresa por un proveedor hasta que el producto terminado se despacha a un cliente, cada movimiento queda registrado por lote, con su responsable y su fecha.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Doble validación en cada recepción</h3><p>La persona que registra la llegada de mercadería no es la misma que confirma su recepción física. Esta separación de tareas asegura que el dato de stock sea confiable.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Tres roles con permisos granulares</h3><p>Administrador, Supervisor y Operador, con permisos configurables por función: cada empresa define quién ve costos, quién aprueba y quién opera.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
         <h2>Arquitectura técnica</h2>
-        <p>Backend en Node.js + Express con Sequelize sobre PostgreSQL, frontend en React, desplegado en un droplet propio con PM2 y Nginx. Alertas automáticas por email vía Resend y cotización de dólar en tiempo real para operar en dos monedas.</p>
+        <p>Backend en Node.js y Express con Sequelize sobre PostgreSQL, frontend en React y despliegue en un servidor propio con PM2 y Nginx. Incluye alertas automáticas por correo mediante Resend y cotización del dólar en tiempo real para operar en dos monedas.</p>
         <div class="case-tags" style="margin-top:20px">
           <span class="case-tag-chip">Node.js · Express</span>
           <span class="case-tag-chip">Sequelize · PostgreSQL</span>
@@ -96,27 +96,27 @@
       <section class="case-block">
         <h2>Módulos del sistema</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Insumos: ubicación, stock crítico y multi-proveedor</h3><p>Cada materia prima tiene su ubicación en depósito y su alerta de stock crítico. Además, puede tener varios proveedores con precios distintos, en pesos o dólares, con el tipo de cambio congelado al momento de cada ingreso — así el costo histórico no se distorsiona cuando cambia la cotización.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Insumos: ubicación, stock crítico y multi-proveedor</h3><p>Cada materia prima tiene su ubicación en el depósito y su alerta de stock crítico. Puede tener varios proveedores con precios distintos, en pesos o en dólares, y el tipo de cambio queda registrado al momento de cada ingreso para que el costo histórico no se modifique cuando cambia la cotización.</p></div></li>
           <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Productos y recetas (BOM)</h3><p>Lista de materiales por producto, con trazabilidad por lote: fecha de fabricación, control de calidad (aprobado/rechazado) y operario responsable.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Fabricación</h3><p>Órdenes con prioridad y estado, cálculo de costo estimado, y detección automática de qué insumo falta antes de arrancar a producir.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Ingresos y egresos</h3><p>Recepción de insumos y despacho de productos a cliente, con remito, datos de transporte y una categoría propia para devoluciones de garantía.</p></div></li>
-          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Precargas</h3><p>Un remito anticipado de un proveedor se registra aparte y otra persona lo confirma o rechaza cuando la mercadería realmente llega — la doble validación de la que depende la confiabilidad del stock.</p></div></li>
-          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Reparación / postventa</h3><p>Productos que vuelven a fábrica por falla: diagnóstico, insumos usados en la reparación y tiempo real vs. estimado, ligado al egreso original.</p></div></li>
-          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Movimientos de stock</h3><p>El libro de auditoría del inventario: cada entrada, salida, ajuste o fabricación queda registrada con stock anterior y nuevo, motivo y usuario responsable.</p></div></li>
-          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Ubicaciones de almacén</h3><p>Posiciones con capacidad, soporte para zonas refrigeradas, y bloqueo temporal de una posición por mantenimiento sin tener que borrarla.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Fabricación</h3><p>Órdenes con prioridad y estado, cálculo de costo estimado y detección automática de insumos faltantes antes de iniciar la producción.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Ingresos y egresos</h3><p>Recepción de insumos y despacho de productos a clientes, con remito, datos de transporte y una categoría específica para devoluciones por garantía.</p></div></li>
+          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Precargas</h3><p>Un remito anticipado de un proveedor se registra por separado y otra persona lo confirma o rechaza cuando la mercadería llega. Esta doble validación es la base de la confiabilidad del stock.</p></div></li>
+          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Reparación y postventa</h3><p>Productos que vuelven a fábrica por falla: diagnóstico, insumos utilizados en la reparación y tiempo real frente al estimado, vinculado al egreso original.</p></div></li>
+          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Movimientos de stock</h3><p>Registro de auditoría del inventario: cada entrada, salida, ajuste o fabricación queda registrada con el stock anterior y el nuevo, el motivo y el usuario responsable.</p></div></li>
+          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Ubicaciones de almacén</h3><p>Posiciones con capacidad definida, soporte para zonas refrigeradas y bloqueo temporal de una posición por mantenimiento sin necesidad de eliminarla.</p></div></li>
           <li class="step"><span class="step-num">09</span><div class="step-body"><h3>Usuarios, roles y permisos</h3><p>Roles de Administrador, Supervisor y Operador, con permisos granulares por función (quién ve costos, quién aprueba, quién administra usuarios).</p></div></li>
-          <li class="step"><span class="step-num">10</span><div class="step-body"><h3>Alertas automáticas</h3><p>Aviso por email cuando una orden de fabricación se crea sin stock suficiente, o cuando un insumo cruza su umbral mínimo.</p></div></li>
+          <li class="step"><span class="step-num">10</span><div class="step-body"><h3>Alertas automáticas</h3><p>Aviso por correo cuando una orden de fabricación se crea sin stock suficiente o cuando un insumo cruza su umbral mínimo.</p></div></li>
           <li class="step"><span class="step-num">11</span><div class="step-body"><h3>ABM de datos maestros</h3><p>Clientes, proveedores, ubicaciones y unidades de medida, administrados desde el mismo sistema.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
-        <h2>Decisiones de ingeniería que marcan la diferencia</h2>
+        <h2>Decisiones técnicas</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Nadie confirma su propio dato</h3><p>El flujo de precargas separa a propósito quién registra la llegada estimada de quién confirma la recepción física — un control cruzado, no un trámite.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>El costo histórico no se toca</h3><p>Cada operación guarda el tipo de cambio del momento exacto en que ocurrió, para que una suba del dólar hoy no reescriba el costo de algo que ya pasó.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>El stock nunca es solo un número</h3><p>Cada movimiento queda auditado con su motivo, así cuando algo no cierra hay de dónde reconstruir qué pasó, en vez de recontar todo a mano.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Pensado para cualquier fabricación</h3><p>El modelo de datos no asume un rubro particular: sirve tanto para línea de producción industrial como para manufactura por lotes.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Control cruzado en la recepción</h3><p>El circuito de precargas separa a quien registra la llegada estimada de quien confirma la recepción física, de modo que ningún usuario valida su propio registro.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Costo histórico preservado</h3><p>Cada operación guarda el tipo de cambio vigente al momento en que se realizó, para que una suba del dólar no modifique el costo de operaciones anteriores.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Inventario auditable</h3><p>Cada movimiento queda registrado con su motivo. Si el stock no coincide, es posible reconstruir lo ocurrido sin recontar todo el inventario.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Adaptable a distintos tipos de fabricación</h3><p>El modelo de datos no depende de un rubro en particular: sirve tanto para líneas de producción industrial como para manufactura por lotes.</p></div></div>
         </div>
       </section>
 
@@ -124,16 +124,16 @@
         <h2>Resultados</h2>
         <div class="result-grid">
           <div class="result-item"><span class="result-num">11</span><span class="result-label">Módulos de negocio integrados en un mismo sistema</span></div>
-          <div class="result-item"><span class="result-num">100%</span><span class="result-label">Trazabilidad de stock, insumo a producto terminado</span></div>
-          <div class="result-item"><span class="result-num">2</span><span class="result-label">Personas distintas en cada recepción de mercadería</span></div>
+          <div class="result-item"><span class="result-num">100%</span><span class="result-label">Trazabilidad de stock, del insumo al producto terminado</span></div>
+          <div class="result-item"><span class="result-num">2</span><span class="result-label">Personas distintas intervienen en cada recepción de mercadería</span></div>
         </div>
       </section>
     </div>
   </main>
 
   <section class="case-cta">
-    <h2>¿Querés un resultado así en tu negocio?</h2>
-    <p>Coordinemos una demo de 30 minutos, sin compromiso.</p>
+    <h2>¿Querés implementar una solución similar en tu empresa?</h2>
+    <p>Agendá una demo de 30 minutos, sin compromiso.</p>
     <a href="/agendar" class="hero-btn-main">Agendar demo →</a>
   </section>
 

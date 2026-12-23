@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Alfajores Galán: buscador de puntos de venta y bot de Instagram | Digital Impulso</title>
-  <meta name="description" content="Cómo construimos para Alfajores Galán un buscador de puntos de venta por ubicación, una API propia y un bot de Instagram que responde dónde comprar, con un panel para mantener todo al día.">
+  <meta name="description" content="Caso Alfajores Galán: buscador de puntos de venta por ubicación, API propia y bot de Instagram que informa dónde comprar, con un panel de administración para mantener los datos actualizados.">
   <link rel="canonical" href="https://digitalimpulso.com/casos/galan">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +53,8 @@
           <span class="case-tag-chip">Consumo masivo · Alfajores</span>
           <span class="case-tag-chip">Web a medida + bot de Instagram</span>
         </div>
-        <h1>Alfajores Galán: “¿dónde lo compro?” respondido solo, en la web y en Instagram</h1>
-        <p class="case-hero-lead">La pregunta que más recibe una marca de consumo masivo en redes es dónde conseguir el producto. Para Alfajores Galán construimos un buscador de puntos de venta y un bot propio de Instagram que responden esa pregunta al instante, alimentados por una misma base que la marca administra desde su panel.</p>
+        <h1>Alfajores Galán: buscador de puntos de venta y bot de Instagram</h1>
+        <p class="case-hero-lead">Una de las consultas más frecuentes que recibe una marca de consumo masivo en redes es dónde conseguir el producto. Para Alfajores Galán desarrollamos un buscador de puntos de venta y un bot de Instagram que responden esa consulta en el momento, a partir de una misma base de datos que la marca administra desde un panel.</p>
       </div>
       <div class="case-hero-media">
         <img class="cover" src="/assets/images/cases/galan-pantallas.jpg" alt="Buscador de puntos de venta de Alfajores Galán junto a los productos">
@@ -64,22 +64,22 @@
     <div class="case-body">
       <section class="case-block">
         <h2>El desafío</h2>
-        <p>Cada día llegan mensajes y comentarios preguntando dónde comprar. Contestarlos a mano no escala, y una lista de puntos de venta en una planilla se desactualiza enseguida. Galán necesitaba una respuesta inmediata y siempre vigente, en su web y en Instagram, sin sumar trabajo al equipo ni depender de un WordPress.</p>
+        <p>La marca recibe a diario mensajes y comentarios que preguntan dónde comprar. Responderlos manualmente exige tiempo del equipo, y un listado de puntos de venta en una planilla queda desactualizado rápidamente. Galán necesitaba una respuesta inmediata y actualizada, en su web y en Instagram, sin sumar carga operativa ni depender de WordPress.</p>
       </section>
 
       <section class="case-block">
         <h2>Cómo lo resolvimos</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Buscador “¿Dónde comprar?”</h3><p>Una página pública con botón “usar mi ubicación” y selectores de provincia y localidad. Muestra tarjetas con cada punto de venta y el link a Google Maps, y cierra invitando a seguir a la marca en Instagram.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>API de puntos de venta</h3><p>Una API propia que busca por cercanía (coordenadas y radio), por texto libre —sin importar tildes— o por zona. Es la misma que consume el bot, con límite de consultas por IP.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Bot de Instagram</h3><p>Responde los mensajes directos con los puntos de venta de la zona que escribe la persona, y contesta los comentarios con el link al buscador.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Panel de administración</h3><p>La marca da de alta y edita puntos, los prende o apaga, e importa listados en Excel, CSV o JSON arrastrando el archivo, siempre con un resumen previo antes de confirmar.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Buscador “¿Dónde comprar?”</h3><p>Página pública con el botón “Usar mi ubicación” y selectores de provincia y localidad. Muestra cada punto de venta con su enlace a Google Maps e invita a seguir a la marca en Instagram.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>API de puntos de venta</h3><p>API propia que permite buscar por cercanía (coordenadas y radio), por texto libre (sin distinguir tildes) o por zona. Es la misma que consume el bot y tiene un límite de consultas por IP.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Bot de Instagram</h3><p>Responde los mensajes directos con los puntos de venta de la zona que indica el usuario y contesta los comentarios con el enlace al buscador.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Panel de administración</h3><p>Desde el panel, la marca da de alta, edita, activa o desactiva puntos de venta e importa listados en Excel, CSV o JSON. Cada importación muestra un resumen previo que se debe confirmar.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
         <h2>Arquitectura técnica</h2>
-        <p>Un único servidor en Bun con base SQLite, sin WordPress, siguiendo el mismo patrón que los otros desarrollos de la marca. Corre como servicio en un servidor propio con Nginx y TLS; la base es un archivo, así que el respaldo es tan simple como copiarlo.</p>
+        <p>La solución funciona sobre un único servidor Bun con base de datos SQLite, sin WordPress, con el mismo esquema que los demás desarrollos de la marca. Se ejecuta como servicio en un servidor propio con Nginx y TLS. Como la base es un único archivo, el respaldo consiste en copiarlo.</p>
         <div class="case-tags" style="margin-top:20px">
           <span class="case-tag-chip">Bun · SQLite</span>
           <span class="case-tag-chip">API REST propia</span>
@@ -91,30 +91,30 @@
       </section>
 
       <section class="case-block">
-        <h2>Decisiones de ingeniería que marcan la diferencia</h2>
+        <h2>Decisiones técnicas</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Una sola fuente para web y bot</h3><p>La página y el bot leen la misma API: un punto que se carga en el panel aparece en los dos al mismo tiempo.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Datos internos que nunca salen</h3><p>El teléfono y las notas internas de cada punto de venta no se publican ni en la API ni en el bot.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Bot seguro ante Meta</h3><p>Verifica la firma de cada aviso de Instagram y descarta los reintentos duplicados, así nadie recibe dos respuestas.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Importar sin miedo</h3><p>Toda importación muestra antes un resumen de lo que va a cambiar; nada se pisa sin confirmar.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Una misma fuente de datos para la web y el bot</h3><p>La página y el bot consultan la misma API, por lo que un punto de venta cargado en el panel aparece en ambos canales al mismo tiempo.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Protección de datos internos</h3><p>El teléfono y las notas internas de cada punto de venta no se exponen en la API ni en el bot.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Validación de las notificaciones de Meta</h3><p>El bot verifica la firma de cada notificación de Instagram y descarta los reintentos duplicados, para que ningún usuario reciba la misma respuesta dos veces.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Importaciones con confirmación previa</h3><p>Antes de aplicar una importación, el panel muestra un resumen de los cambios. Ningún dato se reemplaza sin confirmación.</p></div></div>
         </div>
       </section>
 
       <section class="case-block">
-        <h2>Lo que ganó Galán</h2>
+        <h2>Resultados para Galán</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Respuesta inmediata</h3><p>La pregunta “¿dónde lo compro?” se contesta sola, a cualquier hora.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Más visitas al punto de venta</h3><p>Cada consulta termina en un link directo a Google Maps.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Listado siempre al día</h3><p>El equipo actualiza los puntos desde el panel, sin tocar código.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Menos trabajo manual en redes</h3><p>El bot absorbe las consultas repetidas de mensajes y comentarios.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Respuesta inmediata</h3><p>La consulta sobre dónde comprar se responde de forma automática, a cualquier hora.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Más visitas al punto de venta</h3><p>Cada respuesta incluye un enlace directo a Google Maps.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Listado actualizado</h3><p>El equipo de la marca actualiza los puntos de venta desde el panel, sin intervención técnica.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Menos trabajo manual en redes</h3><p>El bot responde las consultas recurrentes que llegan por mensajes y comentarios.</p></div></div>
         </div>
       </section>
     </div>
   </main>
 
   <section class="case-cta">
-    <h2>¿Querés un resultado así en tu negocio?</h2>
-    <p>Coordinemos una demo de 30 minutos, sin compromiso.</p>
+    <h2>¿Querés implementar una solución similar en tu empresa?</h2>
+    <p>Agendá una demo de 30 minutos, sin compromiso.</p>
     <a href="/agendar" class="hero-btn-main">Agendar demo →</a>
   </section>
 

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>FacturAI: OCR de facturas con IA | Digital Impulso</title>
-  <meta name="description" content="Cómo construimos FacturAI: lectura de facturas con IA multimodal, matching contra órdenes de compra, pagos a proveedores con aprobación y conexión a ERPs. Arquitectura completa.">
+  <meta name="description" content="Cómo desarrollamos FacturAI: lectura de facturas con IA multimodal, cruce con órdenes de compra, pagos a proveedores con aprobación e integración con ERPs. Arquitectura completa.">
   <link rel="canonical" href="https://digitalimpulso.com/casos/facturai">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +53,8 @@
           <span class="case-tag-chip">Multi-industria</span>
           <span class="case-tag-chip">Sistema propio · OCR con IA</span>
         </div>
-        <h1>FacturAI: la factura entra por foto y sale conciliada, pagada y en el ERP</h1>
-        <p class="case-hero-lead">Cargar facturas a mano, cruzarlas contra lo que realmente se pidió y perseguir a alguien para que las pague es trabajo administrativo puro, sin margen de error permitido. Construimos FacturAI para sacarle ese trabajo de encima a los equipos de compras y administración, de punta a punta.</p>
+        <h1>FacturAI: lectura y conciliación de facturas con IA</h1>
+        <p class="case-hero-lead">Cargar facturas a mano, cruzarlas con lo que se pidió y gestionar su pago es un trabajo administrativo que exige precisión. Desarrollamos FacturAI para automatizar ese proceso completo en los equipos de compras y administración.</p>
       </div>
       <div class="case-hero-media proy-rotate">
         <img class="is-active" src="/assets/images/cases/facturai-mockup-1.png" alt="FacturAI: factura procesada y validada contra AFIP">
@@ -65,23 +65,23 @@
     <div class="case-body">
       <section class="case-block">
         <h2>El desafío</h2>
-        <p>Cada factura que entra a una empresa tiene que cargarse, validarse contra lo que se pidió, aprobarse y pagarse — y en la mayoría de las pymes eso corre por planillas y memoria de alguien del equipo de compras. Los errores de tipeo, las facturas que no cuadran, los pagos duplicados o los proveedores que llaman preguntando "¿cuándo cobro?" son el síntoma de un proceso que depende de que una persona no se equivoque, todos los días, con volumen creciente.</p>
+        <p>Cada factura que recibe una empresa tiene que cargarse, validarse contra lo pedido, aprobarse y pagarse. En la mayoría de las pymes ese proceso se lleva en planillas y depende de la memoria de alguien del equipo de compras. Los errores de tipeo, las facturas que no coinciden, los pagos duplicados y los proveedores que consultan cuándo van a cobrar son consecuencia de un proceso que depende de que una persona no se equivoque, todos los días y con un volumen creciente.</p>
       </section>
 
       <section class="case-block">
         <h2>Cómo lo resolvimos</h2>
-        <p>FacturAI no es un solo módulo: es una plataforma que acompaña la factura desde que llega hasta que se paga y se contabiliza.</p>
+        <p>FacturAI es una plataforma que acompaña la factura desde que se recibe hasta que se paga y se registra contablemente.</p>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Lectura con IA, no OCR clásico</h3><p>Un modelo de visión de Anthropic lee la imagen de la factura directamente y arma el dato estructurado, en vez de convertir a texto plano y adivinar después.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Se valida antes de guardar</h3><p>Código propio — no el modelo de IA — verifica que la aritmética cierre. Si no cierra, se le pide al modelo que revise puntualmente lo que falló, hasta 3 veces.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Cruce automático con órdenes de compra</h3><p>Cada factura se compara contra las órdenes de compra abiertas del proveedor: si coincide, cierra sola; si hay dudas, se le muestran al usuario las alternativas en vez de decidir en silencio.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Pago con aprobación y sin perseguir a nadie</h3><p>El aprobador recibe un mail diario con lo pendiente y aprueba con un clic, sin login. El proveedor se entera solo cuando el pago ya se hizo.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Lectura con IA en lugar de OCR tradicional</h3><p>Un modelo de visión de Anthropic interpreta la imagen de la factura y genera directamente los datos estructurados, en lugar de convertirla a texto plano e interpretarla después.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Validación previa al guardado</h3><p>La aritmética se verifica con código propio, no con el modelo de IA. Si los importes no coinciden, se le pide al modelo que revise puntualmente el error, hasta 3 veces.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Cruce automático con órdenes de compra</h3><p>Cada factura se compara con las órdenes de compra abiertas del proveedor. Si coincide, la orden se cierra automáticamente; si hay dudas, el sistema muestra las alternativas al usuario en lugar de resolver por su cuenta.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Pagos con circuito de aprobación</h3><p>El aprobador recibe un correo diario con los pagos pendientes y los aprueba con un clic, sin iniciar sesión. El proveedor recibe un aviso automático cuando el pago se realiza.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
         <h2>Arquitectura técnica</h2>
-        <p>Flask (Python) con PostgreSQL y SQLAlchemy, organizado en más de 25 módulos por dominio de negocio. El corazón del producto es un modelo de visión de Anthropic que lee la factura en una sola pasada, con validación aritmética determinística en código propio.</p>
+        <p>Desarrollado en Flask (Python) con PostgreSQL y SQLAlchemy, y organizado en más de 25 módulos por dominio de negocio. La lectura de facturas la realiza un modelo de visión de Anthropic en una sola pasada, y la validación aritmética se resuelve con código determinístico propio.</p>
         <div class="case-tags" style="margin-top:20px">
           <span class="case-tag-chip">Python · Flask</span>
           <span class="case-tag-chip">PostgreSQL · SQLAlchemy</span>
@@ -99,43 +99,43 @@
       <section class="case-block">
         <h2>Módulos del sistema</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Extracción de facturas (OCR con IA)</h3><p>Lee imagen o PDF y devuelve el dato estructurado en una sola pasada del modelo. Un catálogo de productos ya conocidos de ese proveedor se le pasa al modelo como referencia, para resolver ambigüedades de lectura sin depender de un segundo paso de matching. Soporta el formato de factura completo de Argentina (IVA 21/10.5/27%, percepciones) y el simplificado de Colombia (IVA 19/5%, retenciones, NIT).</p></div></li>
-          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Validación y reintento guiado</h3><p>La aritmética se valida con código propio, no con el modelo. Si algo no cierra, se reintenta hasta 3 veces señalando puntualmente qué número no coincide, y se corta si dos vueltas seguidas dan el mismo error — no insiste en vano.</p></div></li>
-          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Resolución de identidad de productos</h3><p>El mismo producto puede llegar escrito distinto en cada factura por errores de lectura. Un sistema de coincidencia en capas (código de proveedor, alias aprendidos, similitud de texto con validación de precio) evita que eso se lea como si fueran productos distintos — y por lo tanto, evita alertas de aumento de precio falsas.</p></div></li>
-          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Órdenes de compra</h3><p>Numeración, aprobación y envío al proveedor separados, seguimiento de en qué estado y en manos de quién está cada una, y cierre automático contra las facturas que van llegando — reconociendo entregas parciales.</p></div></li>
-          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Pagos a proveedores</h3><p>Flujo de tres roles (aprobador, pagador, proveedor) con mails automáticos en cada paso y aprobación con un clic desde el mail, sin necesidad de iniciar sesión. Cada pago guarda una foto fija de las facturas que canceló, para que una edición posterior no cambie lo que ya se le comunicó al proveedor.</p></div></li>
-          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Conexión con ERPs</h3><p>Arquitectura de adaptadores para enviar comprobantes contables directo al ERP del cliente. Si la conexión falla, la factura se guarda igual en FacturAI y solo se avisa — nunca bloquea el trabajo del usuario.</p></div></li>
-          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Validación fiscal AFIP</h3><p>Cola de validación en segundo plano que confirma el CAE de cada factura contra AFIP. Si el cliente no tiene certificado digital cargado, cae automáticamente a un método de respaldo público — la validación no se frena por falta de credenciales.</p></div></li>
-          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Ingesta automática por correo y WhatsApp</h3><p>Las facturas también pueden llegar solas: por una casilla de mail monitoreada o por foto directo al bot de WhatsApp, que además responde preguntas sobre los datos de la empresa.</p></div></li>
-          <li class="step"><span class="step-num">09</span><div class="step-body"><h3>Comparador de precios y alertas</h3><p>Compara listas de precios de proveedores y sugiere ahorro, y avisa por mail y en la app cuando un precio sube más de lo esperado, aparece un producto o proveedor nuevo, o se acerca el límite del plan contratado.</p></div></li>
-          <li class="step"><span class="step-num">10</span><div class="step-body"><h3>Agenda de demos</h3><p>Página propia de agenda (no un widget de terceros) contra la disponibilidad real del equipo comercial en Google Calendar, con confirmación automática y aviso interno.</p></div></li>
+          <li class="step"><span class="step-num">01</span><div class="step-body"><h3>Extracción de facturas (OCR con IA)</h3><p>Procesa imágenes o PDF y devuelve los datos estructurados en una sola pasada del modelo. Como referencia, el modelo recibe el catálogo de productos ya registrados de ese proveedor, lo que permite resolver ambigüedades de lectura sin un segundo paso de matching. Soporta el formato de factura completo de Argentina (IVA 21/10.5/27%, percepciones) y el simplificado de Colombia (IVA 19/5%, retenciones, NIT).</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><h3>Validación y reintento guiado</h3><p>La aritmética se valida con código propio, no con el modelo. Si algo no coincide, se reintenta hasta 3 veces indicando qué importe no cierra, y el proceso se detiene si dos intentos seguidos devuelven el mismo error.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><h3>Resolución de identidad de productos</h3><p>Un mismo producto puede aparecer escrito de forma distinta en cada factura por errores de lectura. Un sistema de coincidencia en capas (código de proveedor, alias aprendidos y similitud de texto con validación de precio) evita que se registre como un producto distinto y, en consecuencia, que se generen alertas de aumento de precio incorrectas.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><h3>Órdenes de compra</h3><p>Numeración, aprobación y envío al proveedor como pasos separados, seguimiento del estado y del responsable de cada orden, y cierre automático contra las facturas recibidas, con reconocimiento de entregas parciales.</p></div></li>
+          <li class="step"><span class="step-num">05</span><div class="step-body"><h3>Pagos a proveedores</h3><p>Circuito de tres roles (aprobador, pagador y proveedor) con correos automáticos en cada etapa y aprobación con un clic desde el correo, sin necesidad de iniciar sesión. Cada pago conserva un registro fijo de las facturas que canceló, de modo que una edición posterior no altere lo que ya se informó al proveedor.</p></div></li>
+          <li class="step"><span class="step-num">06</span><div class="step-body"><h3>Integración con ERPs</h3><p>Arquitectura de adaptadores para enviar los comprobantes contables directamente al ERP del cliente. Si la conexión falla, la factura se guarda igualmente en FacturAI y se genera un aviso, sin interrumpir el trabajo del usuario.</p></div></li>
+          <li class="step"><span class="step-num">07</span><div class="step-body"><h3>Validación fiscal AFIP</h3><p>Una cola de validación en segundo plano confirma el CAE de cada factura contra AFIP. Si el cliente no tiene un certificado digital cargado, el sistema utiliza automáticamente un método de consulta pública como respaldo, de modo que la validación no se interrumpe por falta de credenciales.</p></div></li>
+          <li class="step"><span class="step-num">08</span><div class="step-body"><h3>Recepción automática por correo y WhatsApp</h3><p>Las facturas también pueden ingresar automáticamente, a través de una casilla de correo monitoreada o de una foto enviada al bot de WhatsApp, que además responde consultas sobre los datos de la empresa.</p></div></li>
+          <li class="step"><span class="step-num">09</span><div class="step-body"><h3>Comparador de precios y alertas</h3><p>Compara listas de precios de proveedores, sugiere oportunidades de ahorro y envía alertas por correo y en la aplicación cuando un precio aumenta más de lo esperado, aparece un producto o proveedor nuevo, o se acerca el límite del plan contratado.</p></div></li>
+          <li class="step"><span class="step-num">10</span><div class="step-body"><h3>Agenda de demos</h3><p>Página de agenda propia (no un widget de terceros) conectada a la disponibilidad del equipo comercial en Google Calendar, con confirmación automática y aviso interno.</p></div></li>
         </ol>
       </section>
 
       <section class="case-block">
-        <h2>Decisiones de ingeniería que marcan la diferencia</h2>
+        <h2>Decisiones técnicas</h2>
         <div class="why-grid">
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>El modelo lee, el código valida</h3><p>La IA nunca decide sola si una factura está bien: la aritmética la confirma código determinístico, así el error no depende de que el modelo "haga bien la cuenta".</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>El modelo se eligió midiendo, no por moda</h3><p>Se probó escalar a un modelo más grande y, sobre una muestra real, la diferencia de precisión no justificaba el costo extra — se quedó con el más chico donde el resultado era el mismo.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Nunca frena al usuario</h3><p>Si la conexión con AFIP o con el ERP del cliente falla, la factura se guarda igual y el sistema avisa — el usuario nunca queda bloqueado esperando a un tercero.</p></div></div>
-          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Aprobar sin fricción, sin resignar seguridad</h3><p>Los links de aprobación de pagos son de un solo uso, con firma y vencimiento, sin necesidad de que el proveedor o el aprobador tengan que loguearse para actuar.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Validación con código determinístico</h3><p>La IA no determina por sí sola si una factura es correcta: la aritmética se confirma con código determinístico, de modo que la exactitud no depende de los cálculos del modelo.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Modelo elegido a partir de pruebas</h3><p>Se evaluó un modelo más grande y, sobre una muestra real, la mejora en precisión no justificaba el costo adicional. Por eso se mantuvo el modelo más chico en los casos donde el resultado era equivalente.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Tolerancia a fallas de servicios externos</h3><p>Si la conexión con AFIP o con el ERP del cliente falla, la factura se guarda igualmente y el sistema genera un aviso. El usuario no queda bloqueado a la espera de un tercero.</p></div></div>
+          <div class="why-item"><span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3>Aprobación simple y segura</h3><p>Los enlaces de aprobación de pagos son de un solo uso, firmados y con vencimiento, por lo que el aprobador o el proveedor pueden actuar sin iniciar sesión.</p></div></div>
         </div>
       </section>
 
       <section class="case-block">
         <h2>Resultados</h2>
         <div class="result-grid">
-          <div class="result-item"><span class="result-num">74% → ~0%</span><span class="result-label">Facturas que no cuadraban matemáticamente y se guardaban igual, antes vs. después de validar antes de guardar</span></div>
-          <div class="result-item"><span class="result-num">10</span><span class="result-label">Módulos integrados end-to-end: OCR, compras, pagos, ERP, AFIP y más</span></div>
-          <div class="result-item"><span class="result-num">AR + CO</span><span class="result-label">Dos países, dos formatos fiscales distintos, un mismo sistema</span></div>
+          <div class="result-item"><span class="result-num">74% → ~0%</span><span class="result-label">Facturas guardadas con errores aritméticos, antes y después de incorporar la validación previa</span></div>
+          <div class="result-item"><span class="result-num">10</span><span class="result-label">Módulos integrados de punta a punta: OCR, compras, pagos, ERP, AFIP y otros</span></div>
+          <div class="result-item"><span class="result-num">AR + CO</span><span class="result-label">Dos países y dos formatos fiscales distintos en un mismo sistema</span></div>
         </div>
       </section>
     </div>
   </main>
 
   <section class="case-cta">
-    <h2>¿Querés un resultado así en tu negocio?</h2>
-    <p>Coordinemos una demo de 30 minutos, sin compromiso.</p>
+    <h2>¿Querés implementar una solución similar en tu empresa?</h2>
+    <p>Agendá una demo de 30 minutos, sin compromiso.</p>
     <a href="/agendar" class="hero-btn-main">Agendar demo →</a>
   </section>
 
